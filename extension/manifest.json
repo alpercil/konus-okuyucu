@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Konuş",
+  "version": "1.0.0",
+  "description": "Claude cevaplarını claude.ai sayfasının içinde Türkçe sesli okur; okunan kelime sarı yanar. Bekleyen cevaplar listesi.",
+  "icons": {
+    "16": "ikon16.png",
+    "48": "ikon48.png",
+    "128": "ikon128.png"
+  },
+  "permissions": [
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:47310/*",
+    "https://claude.ai/*"
+  ],
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "icerik.js"
+      ],
+      "css": [
+        "icerik.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
